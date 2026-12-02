@@ -170,9 +170,9 @@ int main() {
     std::wstring _WSYSINFO = widen(SYSINFO); std::string exedir = ngs::fs::executable_get_directory();
     while (!exedir.empty() && (exedir.back() == '\\' || exedir.back() == '/')) exedir.pop_back();
     ngs::fs::environment_set_variable("PATH", ngs::fs::environment_get_variable("PATH") + std::string(";") + exedir);
-    std::wstring program = std::wstring(L"filedialogs.exe --show-message \"") + _wstring_replace_all(_WSYSINFO, L"\"", L"\\\"") + std::wstring(L"\"");
+    std::wstring cmd = std::wstring(L"filedialogs.exe --show-message \"") + _wstring_replace_all(_WSYSINFO, L"\"", L"\\\"") + std::wstring(L"\"");
     STARTUPINFOW si; PROCESS_INFORMATION pi; ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si); ZeroMemory(&pi, sizeof(pi)); 
-    if (CreateProcessW(nullptr, (wchar_t *)program.c_str(), nullptr, nullptr, false, 0, nullptr, nullptr, &si, &pi)) {
+    if (CreateProcessW(nullptr, (wchar_t *)cmd.c_str(), nullptr, nullptr, false, 0, nullptr, nullptr, &si, &pi)) {
       MSG msg; while (WaitForSingleObject(pi.hProcess, INFINITE) != WAIT_OBJECT_0) {
         while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
           TranslateMessage(&msg);
